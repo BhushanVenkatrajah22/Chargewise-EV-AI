@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;700;900&display=swap');
+
+/* ─────────────────────────────────────────
+   Design Tokens
+───────────────────────────────────────── */
+:root {
+  --bg-primary: #020818;
+  --bg-secondary: #040d22;
+  --bg-card: rgba(6, 20, 50, 0.7);
+  --bg-glass: rgba(10, 30, 70, 0.4);
+  --border-glow: rgba(0, 200, 255, 0.3);
+  --neon-blue: #00c8ff;
+  --neon-green: #00ff88;
+  --neon-purple: #8b5cf6;
+  --accent-yellow: #fbbf24;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-dim: #4a5568;
+  --danger: #ff4545;
+  --warning: #f59e0b;
+}
+
+[data-theme="light"] {
+  --bg-primary: #f0f4ff;
+  --bg-secondary: #e8edf8;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-glass: rgba(220, 230, 255, 0.6);
+  --border-glow: rgba(0, 100, 200, 0.25);
+  --neon-blue: #0050cc;
+  --neon-green: #00994d;
+  --text-primary: #1a202c;
+  --text-secondary: #4a5568;
+  --text-dim: #a0aec0;
+}
+
+/* ─────────────────────────────────────────
+   Base Reset
+───────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ─────────────────────────────────────────
+   Glassmorphism Utilities
+───────────────────────────────────────── */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glow);
+  border-radius: 16px;
+  box-shadow:
+    0 4px 32px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(0, 200, 255, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(0, 200, 255, 0.5);
+  box-shadow:
+    0 8px 48px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(0, 200, 255, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+/* ─────────────────────────────────────────
+   Neon Text & Glow Effects
+───────────────────────────────────────── */
+.neon-text {
+  color: var(--neon-blue);
+  text-shadow:
+    0 0 10px rgba(0, 200, 255, 0.8),
+    0 0 30px rgba(0, 200, 255, 0.4),
+    0 0 60px rgba(0, 200, 255, 0.2);
+}
+
+.neon-green {
+  color: var(--neon-green);
+  text-shadow:
+    0 0 10px rgba(0, 255, 136, 0.8),
+    0 0 30px rgba(0, 255, 136, 0.4);
+}
+
+.glow-border {
+  box-shadow:
+    0 0 15px rgba(0, 200, 255, 0.3),
+    inset 0 0 15px rgba(0, 200, 255, 0.05);
+}
+
+/* ─────────────────────────────────────────
+   Neon Buttons
+───────────────────────────────────────── */
+.btn-neon {
+  background: linear-gradient(135deg, rgba(0, 200, 255, 0.2), rgba(0, 100, 200, 0.2));
+  border: 1px solid var(--neon-blue);
+  color: var(--neon-blue);
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-neon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 200, 255, 0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btn-neon:hover {
+  background: linear-gradient(135deg, rgba(0, 200, 255, 0.3), rgba(0, 100, 200, 0.3));
+  box-shadow: 0 0 25px rgba(0, 200, 255, 0.5), 0 0 50px rgba(0, 200, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.btn-neon:hover::before { opacity: 1; }
+.btn-neon:active { transform: translateY(0); }
+
+.btn-green {
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 180, 80, 0.2));
+  border: 1px solid var(--neon-green);
+  color: var(--neon-green);
+}
+
+.btn-green:hover {
+  box-shadow: 0 0 25px rgba(0, 255, 136, 0.5), 0 0 50px rgba(0, 255, 136, 0.2);
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.3), rgba(0, 180, 80, 0.3));
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, rgba(255, 69, 69, 0.2), rgba(200, 20, 20, 0.2));
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+
+/* ─────────────────────────────────────────
+   Scrollbars
+───────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); }
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 200, 255, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 200, 255, 0.6); }
+
+/* ─────────────────────────────────────────
+   Animated Grid Background
+───────────────────────────────────────── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 200, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 200, 255, 0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* ─────────────────────────────────────────
+   Orbitron font for headings
+───────────────────────────────────────── */
+.font-orbitron {
+  font-family: 'Orbitron', monospace;
+}
+
+/* ─────────────────────────────────────────
+   Pulse Animation
+───────────────────────────────────────── */
+@keyframes pulse-neon {
+  0%, 100% { opacity: 1; box-shadow: 0 0 10px rgba(0, 200, 255, 0.5); }
+  50% { opacity: 0.7; box-shadow: 0 0 25px rgba(0, 200, 255, 0.9); }
+}
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 8px rgba(0, 255, 136, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(0, 255, 136, 0.9); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes scan-line {
+  0% { top: -10%; }
+  100% { top: 110%; }
+}
+
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-pulse-neon { animation: pulse-neon 2s ease-in-out infinite; }
+.animate-pulse-green { animation: pulse-green 2s ease-in-out infinite; }
+.animate-rotate-slow { animation: rotate-slow 20s linear infinite; }
+
+/* ─────────────────────────────────────────
+   Status Indicators
+───────────────────────────────────────── */
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-connected {
+  background: var(--neon-green);
+  animation: pulse-green 2s ease-in-out infinite;
+}
+
+.status-disconnected {
+  background: var(--danger);
+}
+
+.status-connecting {
+  background: var(--warning);
+  animation: pulse-neon 1s ease-in-out infinite;
+}
+
+/* ─────────────────────────────────────────
+   Loading Spinner
+───────────────────────────────────────── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  border: 2px solid rgba(0, 200, 255, 0.2);
+  border-top-color: var(--neon-blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ─────────────────────────────────────────
+   Recharts Custom Styles
+───────────────────────────────────────── */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(0, 200, 255, 0.08) !important;
+}
+
+.recharts-text {
+  fill: var(--text-secondary) !important;
+  font-size: 11px !important;
+}
+
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-glow) !important;
+  border-radius: 8px !important;
+  backdrop-filter: blur(20px) !important;
+}
